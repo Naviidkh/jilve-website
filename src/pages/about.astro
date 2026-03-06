@@ -1,0 +1,182 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
+---
+
+<Base
+  title="About Jilve — Our Story"
+  description="Jilve was born from a simple belief: the best conversations happen over a shared meal. Discover the story behind London's social dining experience."
+  canonicalPath="/about"
+>
+  <!-- Hero / Header -->
+  <Hero variant="inner" heading="Our Story" />
+
+  <!-- Story content -->
+  <article
+    class="py-24 md:py-36 px-6"
+    style="background-color: var(--color-cream);"
+  >
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section 1: The Origin -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 lg:gap-32 mb-24 md:mb-36">
+        <!-- Text -->
+        <div class="reveal">
+          <span
+            class="block font-sans font-light text-xs tracking-widest uppercase mb-6"
+            style="color: var(--color-charcoal); opacity: 0.4;"
+          >
+            The Origin
+          </span>
+          <h2
+            class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl leading-tight mb-8"
+            style="color: var(--color-charcoal);"
+          >
+            Born around a table.
+          </h2>
+          <div
+            class="w-10 h-px mb-8"
+            style="background-color: var(--color-pastel-pink);"
+            aria-hidden="true"
+          ></div>
+          <p
+            class="font-sans font-light text-base md:text-lg leading-relaxed"
+            style="color: var(--color-charcoal); opacity: 0.72;"
+          >
+            Jilve was born from a simple belief: the best conversations happen over a
+            shared meal. In a city of millions, it's surprisingly hard to meet new people
+            in a way that feels natural. We started Jilve to change that — curating
+            intimate dinner experiences at handpicked London restaurants where strangers
+            become friends, one course at a time.
+          </p>
+        </div>
+
+        <!-- Decorative right column -->
+        <div
+          class="hidden md:flex items-center justify-center reveal reveal-delay-2"
+          aria-hidden="true"
+        >
+          <div
+            class="w-px self-stretch"
+            style="background: linear-gradient(to bottom, transparent, var(--color-pastel-pink) 30%, var(--color-pastel-pink) 70%, transparent); opacity: 0.3;"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Section 2: The Name -->
+      <div class="mb-24 md:mb-36 max-w-2xl">
+        <!-- Thin decorative separator -->
+        <div
+          class="w-10 h-px mb-12 reveal"
+          style="background-color: var(--color-pastel-pink); opacity: 0.5;"
+          aria-hidden="true"
+        ></div>
+        <div class="reveal">
+          <span
+            class="block font-sans font-light text-xs tracking-widest uppercase mb-6"
+            style="color: var(--color-charcoal); opacity: 0.4;"
+          >
+            The Name
+          </span>
+          <h2
+            class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl leading-tight mb-8"
+            style="color: var(--color-charcoal);"
+          >
+            The spark of a first meeting.
+          </h2>
+          <p
+            class="font-sans font-light text-base md:text-lg leading-relaxed"
+            style="color: var(--color-charcoal); opacity: 0.72;"
+          >
+            The name comes from the Turkish word <em>cilve</em> — that playful spark between
+            people meeting for the first time. It's the magic of a great dinner party,
+            but with people you haven't met yet.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 3: The Mission -->
+      <div class="max-w-2xl">
+        <!-- Thin decorative separator -->
+        <div
+          class="w-10 h-px mb-12 reveal"
+          style="background-color: var(--color-pastel-pink); opacity: 0.5;"
+          aria-hidden="true"
+        ></div>
+        <div class="reveal">
+          <span
+            class="block font-sans font-light text-xs tracking-widest uppercase mb-6"
+            style="color: var(--color-charcoal); opacity: 0.4;"
+          >
+            The Mission
+          </span>
+          <h2
+            class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl leading-tight mb-8"
+            style="color: var(--color-charcoal);"
+          >
+            Food is the best icebreaker.
+          </h2>
+          <p
+            class="font-sans font-light text-base md:text-lg leading-relaxed"
+            style="color: var(--color-charcoal); opacity: 0.72;"
+          >
+            We believe that food is the best icebreaker, that London's restaurant scene
+            is one of the best in the world, and that the best nights out start with a
+            table full of strangers. Jilve exists to make those nights happen.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- Bottom CTA band -->
+  <section
+    class="py-20 md:py-28 px-6 text-center"
+    style="background-color: var(--color-deep-ocean);"
+    aria-labelledby="about-cta-heading"
+  >
+    <div class="max-w-xl mx-auto">
+      <h2
+        id="about-cta-heading"
+        class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl mb-8 reveal"
+        style="color: var(--color-cream);"
+      >
+        Ready to join the table?
+      </h2>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center reveal reveal-delay-1">
+        <a
+          href="https://www.instagram.com/jilve.co"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cta-primary inline-block px-8 py-4 font-sans font-normal text-sm tracking-widest uppercase transition-all duration-200"
+          style="background-color: var(--color-pastel-pink); color: var(--color-deep-ocean);"
+        >
+          Follow on Instagram
+          <span class="sr-only">(opens in new tab)</span>
+        </a>
+        <a
+          href="mailto:hello@jilve.co.uk"
+          class="cta-secondary inline-block px-8 py-4 font-sans font-light text-sm tracking-widest uppercase border transition-all duration-200"
+          style="border-color: var(--color-off-white); color: var(--color-off-white); opacity: 0.7;"
+        >
+          Get in touch
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ScrollReveal />
+</Base>
+
+<style>
+  .cta-primary:hover {
+    filter: brightness(0.92);
+  }
+  .cta-secondary:hover {
+    opacity: 1 !important;
+    border-color: var(--color-pastel-pink) !important;
+    color: var(--color-pastel-pink) !important;
+  }
+</style>

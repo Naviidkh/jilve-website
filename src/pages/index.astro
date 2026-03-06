@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
+---
+
+<Base
+  title="Jilve — Social Dining Experiences in London"
+  description="Jilve brings strangers together over curated dinners at London's best restaurants. Chase the food. Meet at Jilve."
+  canonicalPath="/"
+>
+  <!-- Hero -->
+  <Hero variant="home" />
+
+  <!-- Introduction -->
+  <section
+    class="py-24 md:py-36 px-6"
+    style="background-color: var(--color-cream);"
+    aria-labelledby="intro-heading"
+  >
+    <div class="max-w-3xl mx-auto text-center">
+      <h2
+        id="intro-heading"
+        class="font-serif font-medium text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight mb-10 reveal"
+        style="color: var(--color-charcoal);"
+      >
+        Where strangers become friends, one course at a time.
+      </h2>
+      <p
+        class="font-sans font-light text-base md:text-lg lg:text-xl leading-relaxed reveal reveal-delay-2"
+        style="color: var(--color-charcoal); opacity: 0.7;"
+      >
+        Jilve brings strangers together over unforgettable dinners at London's most
+        exciting restaurants. No swiping. No networking small talk. Just good food,
+        real conversation, and the spark that happens when curious people share a
+        table for the first time.
+      </p>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section
+    class="py-24 md:py-36 px-6"
+    style="background-color: var(--color-deep-ocean);"
+    aria-labelledby="how-it-works-heading"
+  >
+    <div class="max-w-6xl mx-auto">
+      <!-- Section heading -->
+      <div class="text-center mb-20 md:mb-28">
+        <h2
+          id="how-it-works-heading"
+          class="font-serif font-normal text-sm tracking-widest uppercase reveal"
+          style="color: var(--color-pastel-pink);"
+        >
+          How it works
+        </h2>
+        <div
+          class="mt-4 mx-auto w-8 h-px reveal reveal-delay-1"
+          style="background-color: var(--color-pastel-pink); opacity: 0.4;"
+          aria-hidden="true"
+        ></div>
+      </div>
+
+      <!-- Steps -->
+      <ol
+        class="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-8 lg:gap-16"
+        role="list"
+      >
+        {[
+          {
+            number: '01',
+            title: 'Sign up',
+            description: 'Join Jilve and tell us what excites you about food and people.',
+          },
+          {
+            number: '02',
+            title: 'Get matched',
+            description: 'We curate a group of 6–8 strangers and pick a restaurant you\'ll love.',
+          },
+          {
+            number: '03',
+            title: 'Show up',
+            description: 'Arrive, sit down, and let the evening unfold.',
+          },
+        ].map((step, i) => (
+          <li
+            class={`flex flex-col reveal reveal-delay-${i + 1}`}
+            style="list-style: none;"
+          >
+            <!-- Decorative number -->
+            <span
+              class="font-serif font-semibold leading-none mb-6 select-none"
+              style="font-size: clamp(80px, 10vw, 130px); color: var(--color-pastel-pink); opacity: 0.18; line-height: 1;"
+              aria-hidden="true"
+            >
+              {step.number}
+            </span>
+            <h3
+              class="font-serif font-medium text-2xl md:text-3xl mb-4"
+              style="color: var(--color-cream);"
+            >
+              {step.title}
+            </h3>
+            <p
+              class="font-sans font-light text-base leading-relaxed"
+              style="color: var(--color-off-white); opacity: 0.65;"
+            >
+              {step.description}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA / Email Signup -->
+  <EmailSignup
+    heading="Your next dinner is waiting"
+    background="cream"
+  />
+
+  <ScrollReveal />
+</Base>

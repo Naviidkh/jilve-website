@@ -1,0 +1,128 @@
+---
+interface Props {
+  heading?: string;
+  subheading?: string;
+  background?: 'cream' | 'navy';
+}
+
+const {
+  heading = 'Your next dinner is waiting',
+  subheading,
+  background = 'cream',
+} = Astro.props;
+
+const isNavy = background === 'navy';
+---
+
+<section
+  class="py-24 md:py-32 px-6"
+  style={`background-color: var(--color-${isNavy ? 'deep-ocean' : 'cream'});`}
+  aria-labelledby="email-signup-heading"
+>
+  <div class="max-w-2xl mx-auto text-center">
+    <h2
+      id="email-signup-heading"
+      class="font-serif font-medium text-4xl sm:text-5xl md:text-6xl mb-8 reveal"
+      style={`color: var(--color-${isNavy ? 'cream' : 'charcoal'});`}
+    >
+      {heading}
+    </h2>
+
+    {subheading && (
+      <p
+        class="font-sans font-light text-base md:text-lg leading-relaxed mb-10 reveal reveal-delay-1"
+        style={`color: var(--color-${isNavy ? 'off-white' : 'charcoal'}); opacity: 0.75;`}
+      >
+        {subheading}
+      </p>
+    )}
+
+    <!-- Email form -->
+    <form
+      data-email-form
+      class="flex flex-col sm:flex-row gap-3 justify-center mb-8 reveal reveal-delay-2"
+      aria-label="Join the guest list"
+      novalidate
+    >
+      <label for="email-input" class="sr-only">Your email address</label>
+      <input
+        id="email-input"
+        name="email"
+        type="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+        class="email-input flex-1 max-w-sm px-5 py-3.5 font-sans font-light text-sm tracking-wide bg-transparent border outline-none transition-all duration-200"
+        style={`border-color: var(--color-${isNavy ? 'off-white' : 'charcoal'}); border-opacity: 0.3; color: var(--color-${isNavy ? 'off-white' : 'charcoal'}); border-radius: 0;`}
+      />
+      <button
+        type="submit"
+        class="submit-btn px-8 py-3.5 font-sans font-normal text-sm tracking-widest uppercase transition-all duration-200"
+        style="background-color: var(--color-pastel-pink); color: var(--color-deep-ocean); border-radius: 0;"
+      >
+        Join the guest list
+      </button>
+    </form>
+
+    <!-- Instagram link -->
+    <p
+      class="font-sans font-light text-sm reveal reveal-delay-3"
+      style={`color: var(--color-${isNavy ? 'off-white' : 'charcoal'}); opacity: 0.6;`}
+    >
+      Or follow us on Instagram &rarr;{' '}
+      <a
+        href="https://www.instagram.com/jilve.co"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="instagram-link transition-colors duration-200"
+        style={`color: var(--color-${isNavy ? 'pastel-pink' : 'charcoal'}); font-weight: 400;`}
+      >
+        @jilve.co
+        <span class="sr-only">(opens in new tab)</span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .email-input::placeholder {
+    opacity: 0.45;
+  }
+  .email-input:focus {
+    border-color: var(--color-pastel-pink) !important;
+  }
+  .submit-btn:hover {
+    filter: brightness(0.92);
+  }
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+  .instagram-link:hover {
+    color: var(--color-pastel-pink) !important;
+    opacity: 1 !important;
+  }
+</style>
+
+<script>
+  function initEmailForm() {
+    const forms = document.querySelectorAll<HTMLFormElement>('[data-email-form]');
+    forms.forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+        if (input?.value) {
+          // Placeholder: replace with actual form submission logic
+          const btn = form.querySelector('button[type="submit"]');
+          if (btn) {
+            btn.textContent = 'You\'re on the list!';
+            btn.setAttribute('disabled', 'true');
+          }
+          input.value = '';
+        }
+      });
+    });
+  }
+
+  initEmailForm();
+  document.addEventListener('astro:after-swap', initEmailForm);
+</script>

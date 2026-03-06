@@ -1,0 +1,163 @@
+---
+const navLinks = [
+  { label: 'About', href: '/about' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Follow Us', href: 'https://www.instagram.com/jilve.co', external: true },
+];
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-10 py-2"
+  role="banner"
+>
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" aria-label="Jilve — social dining experiences, go to homepage">
+      <img
+        src="/jilve-logo.jpg"
+        alt="Jilve — social dining experiences"
+        class="h-20 md:h-24 w-auto"
+        width="96"
+        height="96"
+      />
+    </a>
+
+    <!-- Desktop nav -->
+    <nav aria-label="Main navigation" class="hidden md:block">
+      <ul class="flex items-center gap-8" role="list">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              class="font-sans text-sm font-normal tracking-wide text-off-white/90 hover:text-pastel-pink transition-colors duration-200"
+              style="color: var(--color-off-white); opacity: 0.9;"
+            >
+              {link.label}
+              {link.external && <span class="sr-only">(opens in new tab)</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="hamburger-btn"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="md:hidden flex flex-col gap-1.5 p-2 -mr-2 z-60"
+    >
+      <span class="hamburger-line block w-6 h-px transition-all duration-300" style="background-color: var(--color-off-white);"></span>
+      <span class="hamburger-line block w-6 h-px transition-all duration-300" style="background-color: var(--color-off-white);"></span>
+      <span class="hamburger-line block w-4 h-px transition-all duration-300" style="background-color: var(--color-off-white);"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div
+  id="mobile-menu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Navigation menu"
+  class="fixed inset-0 z-40 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300"
+  style="background-color: var(--color-deep-ocean);"
+>
+  <nav aria-label="Mobile navigation">
+    <ul class="flex flex-col items-center gap-10" role="list">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            class="font-serif text-4xl font-normal mobile-nav-link"
+            style="color: var(--color-off-white);"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+
+<style>
+  .mobile-nav-link {
+    transition: color 0.2s ease;
+  }
+  .mobile-nav-link:hover {
+    color: var(--color-pastel-pink) !important;
+  }
+</style>
+
+<script>
+  function initHeader() {
+    const header = document.getElementById('site-header');
+    const hamburger = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const lines = document.querySelectorAll('.hamburger-line');
+    let menuOpen = false;
+
+    // Scroll: add nav background blur
+    const handleScroll = () => {
+      if (!header) return;
+      if (window.scrollY > 30) {
+        header.classList.add('nav-scrolled');
+      } else {
+        header.classList.remove('nav-scrolled');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // Hamburger toggle
+    hamburger?.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      hamburger.setAttribute('aria-expanded', String(menuOpen));
+      hamburger.setAttribute('aria-label', menuOpen ? 'Close menu' : 'Open menu');
+
+      if (mobileMenu) {
+        mobileMenu.classList.toggle('opacity-0', !menuOpen);
+        mobileMenu.classList.toggle('pointer-events-none', !menuOpen);
+      }
+
+      document.body.classList.toggle('mobile-menu-open', menuOpen);
+
+      // Animate hamburger to X
+      if (lines.length >= 3) {
+        if (menuOpen) {
+          (lines[0] as HTMLElement).style.transform = 'translateY(8px) rotate(45deg)';
+          (lines[1] as HTMLElement).style.opacity = '0';
+          (lines[2] as HTMLElement).style.transform = 'translateY(-8px) rotate(-45deg)';
+          (lines[2] as HTMLElement).style.width = '24px';
+        } else {
+          (lines[0] as HTMLElement).style.transform = '';
+          (lines[1] as HTMLElement).style.opacity = '';
+          (lines[2] as HTMLElement).style.transform = '';
+          (lines[2] as HTMLElement).style.width = '';
+        }
+      }
+    });
+
+    // Close menu on link click
+    mobileMenu?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (menuOpen) hamburger?.click();
+      });
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuOpen) hamburger?.click();
+    });
+  }
+
+  initHeader();
+  document.addEventListener('astro:after-swap', initHeader);
+</script>

@@ -1,0 +1,113 @@
+---
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section
+  class="py-20 md:py-28 px-6"
+  style="background-color: var(--color-cream);"
+  aria-label="Frequently Asked Questions"
+>
+  <div class="max-w-3xl mx-auto">
+    <dl class="divide-y" style="border-color: rgba(26, 26, 46, 0.1);">
+      {items.map((item, i) => (
+        <div class="faq-item reveal" style={`transition-delay: ${i * 0.07}s;`}>
+          <dt>
+            <button
+              class="faq-trigger w-full flex items-start justify-between gap-6 py-7 text-left"
+              aria-expanded="false"
+              aria-controls={`faq-answer-${i}`}
+              id={`faq-question-${i}`}
+            >
+              <span
+                class="font-serif font-semibold text-xl md:text-2xl leading-snug"
+                style="color: var(--color-charcoal);"
+              >
+                {item.question}
+              </span>
+              <span
+                class="faq-icon flex-shrink-0 mt-1 text-2xl font-light leading-none select-none"
+                style="color: var(--color-pastel-pink);"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </button>
+          </dt>
+          <dd>
+            <div
+              class="faq-answer"
+              id={`faq-answer-${i}`}
+              role="region"
+              aria-labelledby={`faq-question-${i}`}
+            >
+              <div class="faq-answer-inner pb-7">
+                <p
+                  class="font-sans font-light text-base md:text-lg leading-relaxed"
+                  style="color: var(--color-charcoal); opacity: 0.75;"
+                >
+                  {item.answer}
+                </p>
+              </div>
+            </div>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .faq-item {
+    border-color: rgba(26, 26, 46, 0.1);
+  }
+  .faq-trigger:hover .faq-icon {
+    color: var(--color-charcoal) !important;
+  }
+</style>
+
+<script>
+  function initFaq() {
+    const triggers = document.querySelectorAll<HTMLButtonElement>('.faq-trigger');
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const expanded = trigger.getAttribute('aria-expanded') === 'true';
+        const answerId = trigger.getAttribute('aria-controls');
+        const answer = answerId ? document.getElementById(answerId) : null;
+        const icon = trigger.querySelector('.faq-icon');
+
+        // Close all others
+        triggers.forEach((other) => {
+          if (other !== trigger) {
+            other.setAttribute('aria-expanded', 'false');
+            const otherId = other.getAttribute('aria-controls');
+            const otherAnswer = otherId ? document.getElementById(otherId) : null;
+            const otherIcon = other.querySelector('.faq-icon');
+            otherAnswer?.classList.remove('open');
+            otherIcon?.classList.remove('rotated');
+            if (otherIcon) otherIcon.textContent = '+';
+          }
+        });
+
+        // Toggle current
+        const newExpanded = !expanded;
+        trigger.setAttribute('aria-expanded', String(newExpanded));
+        answer?.classList.toggle('open', newExpanded);
+        icon?.classList.toggle('rotated', newExpanded);
+        if (icon) icon.textContent = newExpanded ? '×' : '+';
+      });
+    });
+  }
+
+  initFaq();
+  document.addEventListener('astro:after-swap', initFaq);
+</script>

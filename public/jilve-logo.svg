@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <!-- Background (transparent) -->
+  <rect width="320" height="120" fill="none"/>
+  <!-- Heart detail on j -->
+  <path
+    d="M44 22 C44 18 40 15 37 18 C34 15 30 18 30 22 C30 27 37 33 37 33 C37 33 44 27 44 22Z"
+    fill="#ffc2c2"
+    opacity="0.9"
+  />
+  <!-- Wordmark: jilve in flowing script style using system fonts as fallback -->
+  <text
+    x="50%"
+    y="76"
+    text-anchor="middle"
+    font-family="Cormorant Garamond, Georgia, serif"
+    font-size="72"
+    font-style="italic"
+    font-weight="400"
+    fill="#ffc2c2"
+    letter-spacing="2"
+  >jilve</text>
+  <!-- Decorative underline flourish -->
+  <path
+    d="M85 90 Q160 100 235 90"
+    stroke="#ffc2c2"
+    stroke-width="1.5"
+    fill="none"
+    opacity="0.5"
+  />
+</svg>

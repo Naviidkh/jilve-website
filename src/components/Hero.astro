@@ -1,0 +1,104 @@
+---
+interface Props {
+  variant?: 'home' | 'inner';
+  heading?: string;
+}
+
+const { variant = 'inner', heading = '' } = Astro.props;
+---
+
+{variant === 'home' ? (
+  <!-- Home hero: full viewport, brand-colour-driven, no photos -->
+  <section
+    class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden grain"
+    style="background-color: var(--color-deep-ocean);"
+    aria-label="Hero"
+  >
+    <!-- Subtle radial glow -->
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(255, 194, 194, 0.06) 0%, transparent 70%);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Logo wordmark -->
+    <div class="animate-fade-scale relative z-10">
+      <img
+        src="/jilve-logo.jpg"
+        alt="Jilve — social dining experiences"
+        class="w-72 sm:w-96 md:w-[28rem] lg:w-[36rem] h-auto mx-auto"
+        width="576"
+        height="576"
+        fetchpriority="high"
+      />
+    </div>
+
+    <!-- Tagline -->
+    <p
+      class="animate-fade-up font-serif italic text-xl sm:text-2xl md:text-3xl mt-8 tracking-wide relative z-10"
+      style="color: var(--color-pastel-pink);"
+    >
+      Chase the food. Meet at Jilve.
+    </p>
+
+    <!-- Scroll indicator -->
+    <div
+      class="animate-fade-up-late absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
+      aria-hidden="true"
+    >
+      <span
+        class="block text-xs tracking-widest uppercase font-sans font-light"
+        style="color: var(--color-off-white); opacity: 0.4;"
+      >
+        Scroll
+      </span>
+      <div class="animate-scroll-bounce">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style="color: var(--color-off-white); opacity: 0.4;"
+        >
+          <path
+            d="M10 4v12M10 16l-4-4M10 16l4-4"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+  </section>
+) : (
+  <!-- Inner page hero: 55vh, navy background, centred heading -->
+  <section
+    class="relative flex items-center justify-center text-center px-6 overflow-hidden"
+    style="min-height: 55vh; background-color: var(--color-deep-ocean);"
+    aria-label="Page header"
+  >
+    <!-- Subtle radial glow -->
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(255, 194, 194, 0.05) 0%, transparent 70%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 reveal">
+      <h1
+        class="font-serif font-medium text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-none"
+        style="color: var(--color-cream);"
+      >
+        {heading}
+      </h1>
+      <!-- Decorative line below heading -->
+      <div
+        class="mt-6 mx-auto w-10 h-px"
+        style="background-color: var(--color-pastel-pink);"
+        aria-hidden="true"
+      ></div>
+    </div>
+  </section>
+)}
