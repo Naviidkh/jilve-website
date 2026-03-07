@@ -1,4 +1,10 @@
 ---
+interface Props {
+  canonicalPath?: string;
+}
+const { canonicalPath = '' } = Astro.props;
+const isHome = canonicalPath === '';
+
 const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'FAQ', href: '/faq' },
@@ -8,53 +14,66 @@ const navLinks = [
 
 <header
   id="site-header"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-10 py-0"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 md:px-6 py-0"
   role="banner"
 >
-  <div class="max-w-7xl mx-auto flex items-center justify-between">
+  <div class="max-w-7xl mx-auto grid grid-cols-3 items-center">
     <!-- Logo -->
     <a href="/" aria-label="Jilve — social dining experiences, go to homepage">
       <img
         src="/jilve-logo.png"
         alt="Jilve — social dining experiences"
-        class="h-28 md:h-32 w-auto"
+        class="h-48 md:h-56 w-auto"
         width="128"
         height="128"
       />
     </a>
 
-    <!-- Desktop nav -->
-    <nav aria-label="Main navigation" class="hidden md:block">
-      <ul class="flex items-center gap-8" role="list">
-        {navLinks.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noopener noreferrer' : undefined}
-              class="font-sans text-sm font-normal tracking-wide text-off-white/90 hover:text-pastel-pink transition-colors duration-200"
-              style="color: var(--color-off-white); opacity: 0.9;"
-            >
-              {link.label}
-              {link.external && <span class="sr-only">(opens in new tab)</span>}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <!-- Centre eyebrow (home only) -->
+    {isHome && (
+      <p
+        class="hidden md:block text-center font-sans font-light text-xs tracking-widest uppercase"
+        style="color: var(--color-pastel-pink); opacity: 0.7;"
+      >
+        ✦ Something new is happening in London
+      </p>
+    )}
+    {!isHome && <div />}
 
-    <!-- Mobile hamburger -->
-    <button
-      id="hamburger-btn"
-      aria-label="Open menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      class="md:hidden flex flex-col gap-1.5 p-2 -mr-2 z-60"
-    >
-      <span class="hamburger-line block w-6 h-px transition-all duration-300" style="background-color: var(--color-off-white);"></span>
-      <span class="hamburger-line block w-6 h-px transition-all duration-300" style="background-color: var(--color-off-white);"></span>
-      <span class="hamburger-line block w-4 h-px transition-all duration-300" style="background-color: var(--color-off-white);"></span>
-    </button>
+    <!-- Desktop nav + Mobile hamburger (right column) -->
+    <div class="flex justify-end items-center">
+      <nav aria-label="Main navigation" class="hidden md:block">
+        <ul class="flex items-center gap-8" role="list">
+          {navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                class="font-sans text-sm font-normal tracking-wide text-off-white/90 hover:text-pastel-pink transition-colors duration-200"
+                style="color: var(--color-off-white); opacity: 0.9;"
+              >
+                {link.label}
+                {link.external && <span class="sr-only">(opens in new tab)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- Mobile hamburger -->
+      <button
+        id="hamburger-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden flex flex-col gap-1.5 p-2 -mr-2 z-60"
+      >
+        <span class="hamburger-line block w-6 h-px transition-all duration-300" style="background-color: var(--color-off-white);"></span>
+        <span class="hamburger-line block w-6 h-px transition-all duration-300" style="background-color: var(--color-off-white);"></span>
+        <span class="hamburger-line block w-4 h-px transition-all duration-300" style="background-color: var(--color-off-white);"></span>
+      </button>
+    </div>
   </div>
 </header>
 
