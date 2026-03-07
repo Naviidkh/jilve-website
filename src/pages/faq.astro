@@ -2,36 +2,25 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
+import EmailSignup from '../components/EmailSignup.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
 
 const faqs = [
   {
-    question: 'What exactly is a Jilve dinner?',
-    answer: "It's a curated group dinner at a carefully chosen London restaurant. We match 6–8 people who don't know each other, pick a restaurant we love, and let the evening take its course. Think dinner party energy, but with new faces.",
+    question: 'Is Jilve a dating app?',
+    answer: "Jilve is whatever you need it to be. Some people come looking for a romantic connection. Others are new to the city and building their social world from scratch. Some simply want to meet people who take food as seriously as they do. The kind of connection you're looking for is entirely your own — Jilve just puts you at the right table to find it.",
   },
   {
-    question: 'Who comes to these dinners?',
-    answer: 'Curious, open-minded people who love food and enjoy meeting someone new. Our guests range from creatives to professionals, long-time Londoners to recent arrivals. The common thread is a sense of adventure.',
+    question: 'Where is Jilve available?',
+    answer: "Jilve is currently based in London. Our events are happening here, our restaurant network is being built here, and this is where the app will launch first. If you're not in London yet — watch this space.",
   },
   {
-    question: 'How do you choose the restaurants?',
-    answer: "We personally visit and vet every restaurant. We look for places with character, great food, and an atmosphere that encourages conversation. No chains, no generic venues — only spots we'd recommend to a close friend.",
+    question: 'How does the automatic matching work exactly?',
+    answer: "When you join Jilve you'll build a taste profile — your personality, what you're looking for, and the restaurants and cuisines that genuinely excite you. Our matching takes all of that into account and finds someone whose profile complements yours. Not just someone who also likes good food — someone whose taste, curiosity, and character align with yours in a way that makes a shared table worth having. No swiping, no browsing, no second guessing. We do the work, you show up.",
   },
   {
-    question: 'Is this a dating thing?',
-    answer: "Jilve isn't a dating app. It's about genuine human connection — making friends, expanding your circle, having conversations you wouldn't otherwise have. Of course, if something romantic happens over dessert, we won't take the credit (but we won't complain either).",
-  },
-  {
-    question: 'How much does it cost?',
-    answer: "Ticket prices vary depending on the restaurant and experience, but we keep things accessible. The price covers the curated experience — you'll pay for your own food and drinks on the night.",
-  },
-  {
-    question: 'Where in London do you host dinners?',
-    answer: "All over. We've hosted across East London, Marylebone, Soho, and beyond. Part of the fun is discovering a new neighbourhood through its food.",
-  },
-  {
-    question: 'How do I sign up?',
-    answer: 'Follow us on Instagram @jilve.co for announcements, or join our mailing list to be the first to know about upcoming dinners.',
+    question: 'How do I get early access?',
+    answer: "Join the waitlist. The people who sign up now are the ones who will shape what Jilve becomes — first access to the app, first tables, first matches. We'll be in touch when your spot is ready.",
   },
 ];
 ---
@@ -59,6 +48,13 @@ const faqs = [
 
   <!-- FAQ Accordion -->
   <FaqAccordion items={faqs} />
+
+  <!-- Email signup -->
+  <EmailSignup
+    heading="Join the guest list"
+    subheading="Be the first to hear about upcoming dinners and early app access."
+    background="cream"
+  />
 
   <!-- Bottom prompt -->
   <section

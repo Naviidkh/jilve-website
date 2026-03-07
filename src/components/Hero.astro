@@ -21,10 +21,18 @@ const { variant = 'inner', heading = '' } = Astro.props;
       aria-hidden="true"
     ></div>
 
+    <!-- Eyebrow -->
+    <p
+      class="animate-fade-up font-sans font-light text-xs tracking-widest uppercase mb-8 relative z-10"
+      style="color: var(--color-pastel-pink); opacity: 0.7;"
+    >
+      ✦ Something new is happening in London
+    </p>
+
     <!-- Logo wordmark -->
     <div class="animate-fade-scale relative z-10">
       <img
-        src="/jilve-logo.jpg"
+        src="/jilve-logo.png"
         alt="Jilve — social dining experiences"
         class="w-72 sm:w-96 md:w-[28rem] lg:w-[36rem] h-auto mx-auto"
         width="576"
@@ -39,6 +47,14 @@ const { variant = 'inner', heading = '' } = Astro.props;
       style="color: var(--color-pastel-pink);"
     >
       Chase the food. Meet at Jilve.
+    </p>
+
+    <!-- Hero description -->
+    <p
+      class="animate-fade-up font-sans font-light text-base md:text-lg leading-relaxed mt-6 max-w-xl mx-auto relative z-10"
+      style="color: var(--color-off-white); opacity: 0.65;"
+    >
+      Jilve brings together London's most curious people over food worth remembering. No swiping. No small talk. Just the right people, the right table, and the kind of evening you didn't know you needed.
     </p>
 
     <!-- Scroll indicator -->

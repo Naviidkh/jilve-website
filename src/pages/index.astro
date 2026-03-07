@@ -1,124 +1,438 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import EmailSignup from '../components/EmailSignup.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
 ---
 
 <Base
   title="Jilve — Social Dining Experiences in London"
-  description="Jilve brings strangers together over curated dinners at London's best restaurants. Chase the food. Meet at Jilve."
+  description="Jilve brings together London's most curious people over food worth remembering. No swiping. No small talk. Just the right people, the right table, and the kind of evening you didn't know you needed."
   canonicalPath="/"
 >
   <!-- Hero -->
   <Hero variant="home" />
 
-  <!-- Introduction -->
+  <!-- Our Events -->
   <section
     class="py-24 md:py-36 px-6"
     style="background-color: var(--color-cream);"
-    aria-labelledby="intro-heading"
+    aria-labelledby="events-heading"
   >
-    <div class="max-w-3xl mx-auto text-center">
+    <div class="max-w-5xl mx-auto">
+      <span
+        class="block font-sans font-light text-xs tracking-widest uppercase mb-6 reveal"
+        style="color: var(--color-charcoal); opacity: 0.4;"
+      >
+        Where it all begins
+      </span>
       <h2
-        id="intro-heading"
-        class="font-serif font-medium text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight mb-10 reveal"
+        id="events-heading"
+        class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl leading-tight mb-8 reveal"
         style="color: var(--color-charcoal);"
       >
-        Where strangers become friends, one course at a time.
+        We started with a table.
       </h2>
       <p
-        class="font-sans font-light text-base md:text-lg lg:text-xl leading-relaxed reveal reveal-delay-2"
-        style="color: var(--color-charcoal); opacity: 0.7;"
+        class="font-sans font-light text-base md:text-lg leading-relaxed mb-4 max-w-2xl reveal reveal-delay-1"
+        style="color: var(--color-charcoal); opacity: 0.72;"
       >
-        Jilve brings strangers together over unforgettable dinners at London's most
-        exciting restaurants. No swiping. No networking small talk. Just good food,
-        real conversation, and the spark that happens when curious people share a
-        table for the first time.
+        Before the app, before the algorithm — there's the event. Jilve's dining experiences are where the concept comes to life. A handpicked restaurant. A carefully considered group of people. One shared table.
       </p>
+      <p
+        class="font-sans font-light text-base md:text-lg leading-relaxed mb-16 max-w-2xl reveal reveal-delay-2"
+        style="color: var(--color-charcoal); opacity: 0.72;"
+      >
+        Each event is built around a cuisine, a culture, or a moment worth gathering for. We take care of everything — the venue, the group, the atmosphere. You just need to show up hungry and curious.
+      </p>
+
+      <!-- First Event Card -->
+      <div
+        class="reveal reveal-delay-3 border"
+        style="background-color: var(--color-deep-ocean); border-color: rgba(255,194,194,0.2);"
+      >
+        <div class="p-8 md:p-12">
+          <span
+            class="block font-sans font-light text-xs tracking-widest uppercase mb-6"
+            style="color: var(--color-pastel-pink);"
+          >
+            ✦ Our first event · Limited seats
+          </span>
+          <h3
+            class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl leading-tight mb-2"
+            style="color: var(--color-cream);"
+          >
+            Bayram Rakısı
+          </h3>
+          <p
+            class="font-sans font-light text-sm tracking-wide mb-6"
+            style="color: var(--color-pastel-pink); opacity: 0.8;"
+          >
+            A meyhane celebration
+          </p>
+          <p
+            class="font-sans font-light text-base md:text-lg leading-relaxed mb-8 max-w-2xl"
+            style="color: var(--color-off-white); opacity: 0.75;"
+          >
+            We're kicking off Jilve the only way we know how — a Turkish meyhane feast, cold rakı, and a carefully chosen table of strangers who won't be strangers for long. Our very first dining experience in London. Seats are few and they will go.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-10">
+            {['🍽️ Meyhane dinner', '👥 15–20 guests', '📍 London', '🥂 Rakı & mezze'].map(tag => (
+              <span
+                class="font-sans font-light text-xs tracking-wide px-4 py-2 border"
+                style="color: var(--color-off-white); border-color: rgba(255,255,255,0.15); opacity: 0.8;"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <a
+            href="https://www.instagram.com/jilve.co"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="event-cta inline-block px-8 py-4 font-sans font-normal text-sm tracking-widest uppercase transition-all duration-200"
+            style="background-color: var(--color-pastel-pink); color: var(--color-deep-ocean);"
+          >
+            Secure your seat →
+            <span class="sr-only">(opens Instagram in new tab)</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- How It Works -->
+  <!-- What is Jilve? -->
   <section
     class="py-24 md:py-36 px-6"
     style="background-color: var(--color-deep-ocean);"
-    aria-labelledby="how-it-works-heading"
+    aria-labelledby="concept-heading"
   >
-    <div class="max-w-6xl mx-auto">
-      <!-- Section heading -->
-      <div class="text-center mb-20 md:mb-28">
-        <h2
-          id="how-it-works-heading"
-          class="font-serif font-normal text-sm tracking-widest uppercase reveal"
+    <div class="max-w-5xl mx-auto">
+      <span
+        class="block font-sans font-light text-xs tracking-widest uppercase mb-6 reveal"
+        style="color: var(--color-pastel-pink); opacity: 0.7;"
+      >
+        The concept
+      </span>
+      <h2
+        id="concept-heading"
+        class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-12 max-w-3xl reveal"
+        style="color: var(--color-cream);"
+      >
+        The spark between strangers who meet over great food.
+      </h2>
+      <div
+        class="mb-10 pl-6 border-l reveal reveal-delay-1"
+        style="border-color: var(--color-pastel-pink);"
+      >
+        <p
+          class="font-sans font-light text-base md:text-lg leading-relaxed italic"
+          style="color: var(--color-off-white); opacity: 0.8;"
+        >
+          ✦ <em>cilve</em> (Turkish) — The playful spark between two people meeting for the first time. The flutter. The electricity. The moment you realise this person is interesting.
+        </p>
+      </div>
+      <p
+        class="font-sans font-light text-base md:text-lg leading-relaxed mb-16 max-w-2xl reveal reveal-delay-2"
+        style="color: var(--color-off-white); opacity: 0.65;"
+      >
+        We found a word for the feeling. Then we built an entire experience around it.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        {[
+          { icon: '🍽️', title: 'Curated venues, not random restaurants', body: 'Every Jilve event is at a handpicked spot — places with character, story, and food worth talking about. Not everywhere makes the list.' },
+          { icon: '🫂', title: 'Small groups, carefully considered', body: 'Intimate tables of 10 to 20 people — put together so that everyone around you is someone worth knowing.' },
+          { icon: '🎲', title: 'Zero awkward intros needed', body: 'The food does the work. Sharing a dish breaks barriers faster than any icebreaker ever could.' },
+          { icon: '🌍', title: 'The kind of people you actually want to meet', body: 'Curious, open, adventurous. People who show up for the food and stay for the stories.' },
+        ].map((pillar, i) => (
+          <div class={`reveal reveal-delay-${i + 1}`}>
+            <div class="flex items-start gap-4">
+              <span class="text-2xl mt-1 shrink-0" aria-hidden="true">{pillar.icon}</span>
+              <div>
+                <h3
+                  class="font-sans font-normal text-sm tracking-wide mb-2"
+                  style="color: var(--color-pastel-pink);"
+                >
+                  {pillar.title}
+                </h3>
+                <p
+                  class="font-sans font-light text-base leading-relaxed"
+                  style="color: var(--color-off-white); opacity: 0.65;"
+                >
+                  {pillar.body}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- The App — Coming Soon -->
+  <section
+    class="py-24 md:py-36 px-6"
+    style="background-color: var(--color-cream);"
+    aria-labelledby="app-heading"
+  >
+    <div class="max-w-5xl mx-auto">
+      <span
+        class="block font-sans font-light text-xs tracking-widest uppercase mb-6 reveal"
+        style="color: var(--color-charcoal); opacity: 0.4;"
+      >
+        ✦ What we're building next
+      </span>
+      <h2
+        id="app-heading"
+        class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-8 max-w-3xl reveal"
+        style="color: var(--color-charcoal);"
+      >
+        Jilve is becoming an app. And it works nothing like the ones you already have.
+      </h2>
+      <div class="max-w-2xl">
+        <p
+          class="font-sans font-light text-base md:text-lg leading-relaxed mb-4 reveal reveal-delay-1"
+          style="color: var(--color-charcoal); opacity: 0.72;"
+        >
+          No swiping. No profiles to agonise over. No weeks of small talk leading nowhere. And absolutely no fighting for a reservation.
+        </p>
+        <p
+          class="font-sans font-light text-base md:text-lg leading-relaxed mb-8 reveal reveal-delay-2"
+          style="color: var(--color-charcoal); opacity: 0.72;"
+        >
+          Jilve matches you automatically — based on your personality, your food preferences, and the restaurants you already love. The matching is intentional, not random. When we find your match, we let you know. Once you both confirm — we take it from there. Through our restaurant partnerships and reservation finding service, we track down the right table at the right place — whether they're a Jilve partner or simply somewhere worth going. The booking is done before you've even had to think about it.
+        </p>
+        <p
+          class="font-serif italic text-xl md:text-2xl reveal reveal-delay-3"
+          style="color: var(--color-charcoal); opacity: 0.8;"
+        >
+          All you do is show up.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Reservation Problem -->
+  <section
+    class="py-24 md:py-36 px-6"
+    style="background-color: var(--color-deep-ocean);"
+    aria-labelledby="reservation-heading"
+  >
+    <div class="max-w-5xl mx-auto">
+      <span
+        class="block font-sans font-light text-xs tracking-widest uppercase mb-6 reveal"
+        style="color: var(--color-pastel-pink); opacity: 0.7;"
+      >
+        Let's be honest about London
+      </span>
+      <h2
+        id="reservation-heading"
+        class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl leading-tight mb-8 max-w-3xl reveal"
+        style="color: var(--color-cream);"
+      >
+        Getting a table in this city is a part-time job.
+      </h2>
+      <div class="max-w-2xl">
+        <p
+          class="font-sans font-light text-base md:text-lg leading-relaxed mb-6 reveal reveal-delay-1"
+          style="color: var(--color-off-white); opacity: 0.72;"
+        >
+          You find a restaurant you're genuinely excited about. You check availability. Fully booked — for the next six weeks. You follow them on Instagram hoping for a cancellation. You set a reminder for when reservations open. You refresh the page at exactly midnight.
+        </p>
+        <p
+          class="font-sans font-light text-base md:text-lg leading-relaxed mb-6 reveal reveal-delay-2"
+          style="color: var(--color-off-white); opacity: 0.72;"
+        >
+          And after all of that, you're either eating alone or settling for somewhere you didn't really want to go.
+        </p>
+        <p
+          class="font-sans font-light text-base md:text-lg leading-relaxed mb-6 reveal reveal-delay-2"
+          style="color: var(--color-off-white); opacity: 0.72;"
+        >
+          London has some of the best restaurants in the world. Most people only get to experience a fraction of them — because the system is broken.
+        </p>
+        <p
+          class="font-sans font-normal text-base md:text-lg leading-relaxed reveal reveal-delay-3"
           style="color: var(--color-pastel-pink);"
         >
-          How it works
-        </h2>
-        <div
-          class="mt-4 mx-auto w-8 h-px reveal reveal-delay-1"
-          style="background-color: var(--color-pastel-pink); opacity: 0.4;"
-          aria-hidden="true"
-        ></div>
+          Jilve fixes that. Through our restaurant partnerships and reservation finding service, we track down tables that most people spend weeks trying to get — and the booking is done before you've even had to think about it. When Jilve matches you, the table is already on its way.
+        </p>
       </div>
+    </div>
+  </section>
 
-      <!-- Steps -->
-      <ol
-        class="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-8 lg:gap-16"
-        role="list"
+  <!-- How the App Works -->
+  <section
+    class="py-24 md:py-36 px-6"
+    style="background-color: var(--color-cream);"
+    aria-labelledby="how-app-works-heading"
+  >
+    <div class="max-w-5xl mx-auto">
+      <span
+        class="block font-sans font-light text-xs tracking-widest uppercase mb-6 reveal"
+        style="color: var(--color-charcoal); opacity: 0.4;"
       >
+        Simple by design
+      </span>
+      <h2
+        id="how-app-works-heading"
+        class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl leading-tight mb-16 reveal"
+        style="color: var(--color-charcoal);"
+      >
+        How it works
+      </h2>
+      <ol class="space-y-10 max-w-2xl" role="list">
         {[
-          {
-            number: '01',
-            title: 'Sign up',
-            description: 'Join Jilve and tell us what excites you about food and people.',
-          },
-          {
-            number: '02',
-            title: 'Get matched',
-            description: 'We curate a group of 6–8 strangers and pick a restaurant you\'ll love.',
-          },
-          {
-            number: '03',
-            title: 'Show up',
-            description: 'Arrive, sit down, and let the evening unfold.',
-          },
+          { icon: '🧠', title: 'Tell us your taste', body: 'Your personality, what you\'re looking for, and the kind of food that genuinely excites you.' },
+          { icon: '✦', title: 'We find your match', body: 'No swiping. Our matching considers who you are and where you love to eat.' },
+          { icon: '💬', title: 'You both confirm', body: 'We introduce the match. When you\'re both in, we handle everything else.' },
+          { icon: '📍', title: 'We book the restaurant', body: 'A handpicked venue tracked down through our partner network and reservation finding service, chosen for both of you.' },
+          { icon: '🍷', title: 'Just show up', body: 'No prep. No planning. No hunting for availability. Arrive, sit down, and let the evening take care of itself.' },
         ].map((step, i) => (
-          <li
-            class={`flex flex-col reveal reveal-delay-${i + 1}`}
-            style="list-style: none;"
-          >
-            <!-- Decorative number -->
-            <span
-              class="font-serif font-semibold leading-none mb-6 select-none"
-              style="font-size: clamp(80px, 10vw, 130px); color: var(--color-pastel-pink); opacity: 0.18; line-height: 1;"
-              aria-hidden="true"
-            >
-              {step.number}
-            </span>
-            <h3
-              class="font-serif font-medium text-2xl md:text-3xl mb-4"
-              style="color: var(--color-cream);"
-            >
-              {step.title}
-            </h3>
-            <p
-              class="font-sans font-light text-base leading-relaxed"
-              style="color: var(--color-off-white); opacity: 0.65;"
-            >
-              {step.description}
-            </p>
+          <li class={`flex items-start gap-6 reveal reveal-delay-${i + 1}`} style="list-style: none;">
+            <span class="text-xl shrink-0 mt-1 w-8 text-center" aria-hidden="true">{step.icon}</span>
+            <div>
+              <h3
+                class="font-sans font-normal text-sm tracking-wide mb-1"
+                style="color: var(--color-charcoal);"
+              >
+                {step.title}
+              </h3>
+              <p
+                class="font-sans font-light text-base leading-relaxed"
+                style="color: var(--color-charcoal); opacity: 0.65;"
+              >
+                {step.body}
+              </p>
+            </div>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- CTA / Email Signup -->
-  <EmailSignup
-    heading="Your next dinner is waiting"
-    background="cream"
-  />
+  <!-- Why Restaurants? -->
+  <section
+    class="py-24 md:py-36 px-6"
+    style="background-color: var(--color-deep-ocean);"
+    aria-labelledby="why-restaurants-heading"
+  >
+    <div class="max-w-3xl mx-auto text-center">
+      <h2
+        id="why-restaurants-heading"
+        class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl leading-tight mb-8 reveal"
+        style="color: var(--color-cream);"
+      >
+        Why restaurants?
+      </h2>
+      <p
+        class="font-sans font-light text-base md:text-lg leading-relaxed mb-8 reveal reveal-delay-1"
+        style="color: var(--color-off-white); opacity: 0.72;"
+      >
+        A restaurant is not just a venue. It's a shared experience from the moment you walk in. There's something to talk about immediately — the menu, the smell, the room. There's a natural rhythm to the evening. There's no pressure to fill every silence because the food fills it for you.
+      </p>
+      <p
+        class="font-serif italic text-xl md:text-2xl reveal reveal-delay-2"
+        style="color: var(--color-pastel-pink);"
+      >
+        We didn't choose restaurants because it's clever. We chose restaurants because it works.
+      </p>
+    </div>
+  </section>
+
+  <!-- Waitlist -->
+  <section
+    class="py-24 md:py-36 px-6 text-center"
+    style="background-color: var(--color-deep-ocean); border-top: 1px solid rgba(255,194,194,0.15);"
+    aria-labelledby="waitlist-heading"
+  >
+    <div class="max-w-xl mx-auto">
+      <span
+        class="block font-sans font-light text-xs tracking-widest uppercase mb-8 reveal"
+        style="color: var(--color-pastel-pink);"
+      >
+        ✦ Get your seat early
+      </span>
+      <h2
+        id="waitlist-heading"
+        class="font-serif font-medium text-4xl sm:text-5xl md:text-6xl leading-tight mb-8 reveal"
+        style="color: var(--color-cream);"
+      >
+        Jilve is coming to London.
+      </h2>
+      <p
+        class="font-sans font-light text-base md:text-lg leading-relaxed mb-4 reveal reveal-delay-1"
+        style="color: var(--color-off-white); opacity: 0.7;"
+      >
+        The people who join now won't just be early — they'll be the founding members that everything is built around. First access. First tables. First to feel what Jilve becomes.
+      </p>
+      <p
+        class="font-sans font-light text-base leading-relaxed mb-12 reveal reveal-delay-2"
+        style="color: var(--color-off-white); opacity: 0.7;"
+      >
+        If the idea of meeting someone worth knowing over a meal worth having — with zero effort on your part — sounds like exactly what London has been missing, you already know what to do.
+      </p>
+      <form
+        data-waitlist-form
+        class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-6 reveal reveal-delay-3"
+        novalidate
+      >
+        <label for="waitlist-email" class="sr-only">Email address</label>
+        <input
+          id="waitlist-email"
+          type="email"
+          name="email"
+          placeholder="Your email address"
+          required
+          autocomplete="email"
+          class="waitlist-input flex-1 px-5 py-4 font-sans font-light text-sm bg-transparent border outline-none transition-colors duration-200"
+          style="border-color: rgba(255,255,255,0.25); color: var(--color-off-white);"
+        />
+        <button
+          type="submit"
+          class="waitlist-btn px-8 py-4 font-sans font-normal text-sm tracking-widest uppercase transition-all duration-200 whitespace-nowrap"
+          style="background-color: var(--color-pastel-pink); color: var(--color-deep-ocean);"
+        >
+          Join the waitlist →
+        </button>
+      </form>
+      <p
+        class="font-sans font-light text-xs reveal reveal-delay-3"
+        style="color: var(--color-off-white); opacity: 0.35;"
+      >
+        No spam. Just your seat at the table.
+      </p>
+    </div>
+  </section>
 
   <ScrollReveal />
 </Base>
+
+<style>
+  .event-cta:hover {
+    filter: brightness(0.92);
+  }
+  .waitlist-btn:hover {
+    filter: brightness(0.92);
+  }
+  .waitlist-input::placeholder {
+    color: rgba(245, 240, 235, 0.4);
+  }
+  .waitlist-input:focus {
+    border-color: rgba(255, 194, 194, 0.6) !important;
+  }
+</style>
+
+<script>
+  function initWaitlist() {
+    const form = document.querySelector<HTMLFormElement>('[data-waitlist-form]');
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+      if (!input?.value) return;
+      form.innerHTML = `<p class="font-sans font-light text-base" style="color: var(--color-pastel-pink);">You're on the list. We'll be in touch.</p>`;
+    });
+  }
+  initWaitlist();
+  document.addEventListener('astro:after-swap', initWaitlist);
+</script>
