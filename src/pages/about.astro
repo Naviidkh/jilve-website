@@ -1,116 +1,94 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import EmailSignup from '../components/EmailSignup.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
 ---
 
 <Base
   title="About Jilve — Our Story"
-  description="Jilve was built by Berra Naz Sözer, a Londoner with a passion for great restaurants and a belief that where someone eats tells you everything about them."
+  description="Jilve was born from a simple belief: the best conversations happen over a shared meal."
   canonicalPath="/about"
 >
-  <!-- Hero / Header -->
-  <Hero variant="inner" heading="Our Story" />
 
-  <!-- Berra's story -->
-  <article
-    class="py-24 md:py-36 px-6"
-    style="background-color: var(--color-cream);"
+  <!-- Hero -->
+  <section
+    class="relative flex items-center justify-center text-center px-6"
+    style="min-height: 50vh; background-color: var(--color-deep-ocean);"
+    aria-label="Page header"
   >
-    <div class="max-w-3xl mx-auto">
-      <span
-        class="block font-sans font-light text-xs tracking-widest uppercase mb-6 reveal"
-        style="color: var(--color-charcoal); opacity: 0.4;"
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(255, 194, 194, 0.05) 0%, transparent 70%);"
+      aria-hidden="true"
+    ></div>
+    <div class="relative z-10 reveal">
+      <h1
+        class="font-serif font-normal leading-none"
+        style="font-size: clamp(2.5rem, 5vw, 4.5rem); color: var(--color-cream);"
       >
-        The person behind the table
-      </span>
-
-      <h2
-        class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight mb-10 reveal"
-        style="color: var(--color-charcoal);"
-      >
-        Hi, I'm Berra.
-      </h2>
-
+        Our Story
+      </h1>
       <div
-        class="w-10 h-px mb-10 reveal"
+        class="mt-6 mx-auto w-10 h-px"
         style="background-color: var(--color-pastel-pink);"
         aria-hidden="true"
       ></div>
+    </div>
+  </section>
 
-      <div class="space-y-6 reveal reveal-delay-1">
-        <p
-          class="font-sans font-light text-base md:text-lg leading-relaxed"
-          style="color: var(--color-charcoal); opacity: 0.72;"
-        >
-          I'm an international student living in London with a passion for great restaurants and a firm belief that where someone chooses to eat tells you everything about them. Not just their taste — their curiosity, their openness, the way they move through the world. Someone who hunts down the best new opening before it hits the press is a different person to someone who picks wherever is convenient. And that difference matters.
-        </p>
-        <p
-          class="font-sans font-light text-base md:text-lg leading-relaxed"
-          style="color: var(--color-charcoal); opacity: 0.72;"
-        >
-          For years, friends came to me for restaurant recommendations. Where to take a date. Where to go for something special. Where to eat when you actually care about the meal. I was always the person with the answer — and I started wondering why that knowledge should stay in a group chat.
-        </p>
-        <p
-          class="font-sans font-light text-base md:text-lg leading-relaxed"
-          style="color: var(--color-charcoal); opacity: 0.72;"
-        >
-          I'd also spent enough time trying to book somewhere worth going to know how broken the system is. Three weeks for a reservation. Three weeks to hold onto a feeling that should have been spontaneous.
-        </p>
-        <p
-          class="font-sans font-light text-base md:text-lg leading-relaxed"
-          style="color: var(--color-charcoal); opacity: 0.72;"
-        >
-          So I built Jilve. A place where great restaurants bring the right people together — and where getting the table is never the hard part.
-        </p>
-        <p
-          class="font-sans font-light text-base md:text-lg leading-relaxed"
-          style="color: var(--color-charcoal); opacity: 0.72;"
-        >
-          I'm not doing this alone. Navid, our CTO, is building the technology that makes all of this work. Defne, our CMO, is making sure the world hears about it. Together we're building something we genuinely believe London has been missing.
-        </p>
-        <p
-          class="font-sans font-light text-base md:text-lg leading-relaxed"
-          style="color: var(--color-charcoal); opacity: 0.72;"
-        >
-          We're at the beginning of something. The restaurants are chosen, the concept is alive, and the first table is almost set. The people who find Jilve now are exactly the kind of people Jilve was built for — and that is no coincidence.
-        </p>
-      </div>
+  <!-- Story -->
+  <article
+    class="py-28 md:py-40 px-6"
+    style="background-color: var(--color-cream);"
+  >
+    <div class="max-w-2xl mx-auto space-y-12">
 
-      <!-- Signature -->
-      <div
-        class="mt-14 pt-10 border-t reveal reveal-delay-2"
-        style="border-color: rgba(255,194,194,0.3);"
+      <p
+        class="font-sans font-light leading-relaxed reveal"
+        style="font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.85; color: var(--color-charcoal); opacity: 0.8;"
       >
-        <p
-          class="font-serif italic text-lg md:text-xl"
-          style="color: var(--color-charcoal); opacity: 0.7;"
-        >
-          — Berra Naz Sözer, Founder of Jilve
-        </p>
-      </div>
+        Jilve was born from a simple belief: the best conversations happen over a shared meal. In a city of millions, it's surprisingly hard to meet new people in a way that feels natural. We started Jilve to change that — curating intimate dinner experiences at handpicked London restaurants where strangers become friends, one course at a time.
+      </p>
+
+      <div class="w-10 h-px reveal" style="background-color: var(--color-pastel-pink); opacity: 0.4;" aria-hidden="true"></div>
+
+      <p
+        class="font-sans font-light leading-relaxed reveal reveal-delay-1"
+        style="font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.85; color: var(--color-charcoal); opacity: 0.8;"
+      >
+        The name comes from the Turkish word <em>cilve</em> — that playful spark between people meeting for the first time. It's the magic of a great dinner party, but with people you haven't met yet.
+      </p>
+
+      <div class="w-10 h-px reveal" style="background-color: var(--color-pastel-pink); opacity: 0.4;" aria-hidden="true"></div>
+
+      <p
+        class="font-sans font-light leading-relaxed reveal reveal-delay-2"
+        style="font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.85; color: var(--color-charcoal); opacity: 0.8;"
+      >
+        We believe that food is the best icebreaker, that London's restaurant scene is one of the best in the world, and that the best nights out start with a table full of strangers. Jilve exists to make those nights happen.
+      </p>
+
+      <div class="w-10 h-px reveal" style="background-color: var(--color-pastel-pink); opacity: 0.4;" aria-hidden="true"></div>
+
+      <p
+        class="font-serif italic text-lg md:text-xl reveal reveal-delay-3"
+        style="color: var(--color-charcoal); opacity: 0.55;"
+      >
+        — Berra Naz Sözer, Founder of Jilve
+      </p>
     </div>
   </article>
 
-  <!-- Email signup -->
-  <EmailSignup
-    heading="Join the guest list"
-    subheading="Be the first to hear about upcoming dinners and early app access."
-    background="navy"
-  />
-
-  <!-- Bottom CTA band -->
+  <!-- Bottom CTA -->
   <section
-    class="py-20 md:py-28 px-6 text-center"
+    class="py-28 md:py-40 px-6 text-center"
     style="background-color: var(--color-deep-ocean);"
     aria-labelledby="about-cta-heading"
   >
     <div class="max-w-xl mx-auto">
       <h2
         id="about-cta-heading"
-        class="font-serif font-medium text-3xl sm:text-4xl md:text-5xl mb-8 reveal"
-        style="color: var(--color-cream);"
+        class="font-serif font-normal mb-10 reveal"
+        style="font-size: clamp(1.8rem, 3.5vw, 3rem); color: var(--color-cream);"
       >
         Ready to join the table?
       </h2>
@@ -119,7 +97,7 @@ import ScrollReveal from '../components/ScrollReveal.astro';
           href="https://www.instagram.com/jilve.co"
           target="_blank"
           rel="noopener noreferrer"
-          class="cta-primary inline-block px-8 py-4 font-sans font-normal text-sm tracking-widest uppercase transition-all duration-200"
+          class="cta-primary inline-block px-8 py-4 font-sans font-normal text-sm tracking-widest uppercase"
           style="background-color: var(--color-pastel-pink); color: var(--color-deep-ocean);"
         >
           Follow on Instagram
@@ -127,8 +105,8 @@ import ScrollReveal from '../components/ScrollReveal.astro';
         </a>
         <a
           href="mailto:hello@jilve.co.uk"
-          class="cta-secondary inline-block px-8 py-4 font-sans font-normal text-sm tracking-widest uppercase border transition-all duration-200"
-          style="border-color: var(--color-off-white); color: var(--color-off-white); opacity: 0.7;"
+          class="cta-secondary inline-block px-8 py-4 font-sans font-normal text-sm tracking-widest uppercase border"
+          style="border-color: rgba(245,240,235,0.3); color: var(--color-off-white); opacity: 0.65;"
         >
           Get in touch
         </a>
@@ -140,8 +118,15 @@ import ScrollReveal from '../components/ScrollReveal.astro';
 </Base>
 
 <style>
+  .cta-primary {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
   .cta-primary:hover {
-    filter: brightness(0.92);
+    background-color: #f0a8a8 !important;
+    transform: translateY(-1px);
+  }
+  .cta-secondary {
+    transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
   .cta-secondary:hover {
     opacity: 1 !important;

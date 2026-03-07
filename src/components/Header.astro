@@ -50,7 +50,7 @@ const navLinks = [
                 href={link.href}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
-                class="font-sans text-sm font-normal tracking-wide text-off-white/90 hover:text-pastel-pink transition-colors duration-200"
+                class="nav-link font-sans text-sm font-normal tracking-wide"
                 style="color: var(--color-off-white); opacity: 0.9;"
               >
                 {link.label}
@@ -106,6 +106,28 @@ const navLinks = [
 </div>
 
 <style>
+  .nav-link {
+    position: relative;
+    transition: opacity 0.2s ease;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    right: 50%;
+    height: 1px;
+    background-color: var(--color-pastel-pink);
+    transition: left 0.25s ease, right 0.25s ease;
+  }
+  .nav-link:hover {
+    opacity: 1 !important;
+  }
+  .nav-link:hover::after {
+    left: 0;
+    right: 0;
+  }
+
   .mobile-nav-link {
     transition: color 0.2s ease;
   }

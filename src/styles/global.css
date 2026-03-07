@@ -32,6 +32,7 @@
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-size: 16px;
     color: var(--color-charcoal);
     background-color: var(--color-cream);
     scroll-behavior: smooth;
@@ -41,10 +42,13 @@
 
   body {
     overflow-x: hidden;
+    line-height: 1.8;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.15;
   }
 
   /* Focus rings */
